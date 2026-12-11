@@ -486,20 +486,16 @@ code.chip-wrap {
 
 .artifacts-closing {
   grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.05fr);
-  gap: 0 56px;
   margin-top: 24px;
+  max-width: 62ch;
 }
 
 .artifacts-closing .section-note {
   margin-top: 0;
-  max-width: 62ch;
+  max-width: none;
 }
 
-.artifacts-closing .artifacts-closing-note {
-  grid-column: 1 / -1;
-  max-width: 62ch;
+.artifacts-closing .section-note + .section-note {
   margin-top: 12px;
 }
 
@@ -528,16 +524,6 @@ code.chip-wrap {
 
   .artifacts-grid .table-scroll {
     grid-row: 3;
-  }
-
-  .artifacts-closing {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px 0;
-  }
-
-  .artifacts-closing .artifacts-closing-note {
-    grid-column: 1;
-    margin-top: 0;
   }
 
   .measure-grid .section-note {
