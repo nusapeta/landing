@@ -113,25 +113,30 @@ pre {
   font-size: 0.86em;
   /* A bordered chip that wraps between lines loses its top/bottom border on
      the continuation line and reads as data corruption, so the box itself
-     never breaks: a chip that would exceed its line wraps inside instead. */
+     never breaks: the chip moves to its own line whole, or wraps inside
+     itself when the line is narrower than the chip. */
   overflow-wrap: anywhere;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-}
-
-code.chip-wrap {
-  overflow-wrap: anywhere;
   white-space: nowrap;
 }
 
 @media (max-width: 560px) {
-  code.chip-wrap {
+  .artifacts-note code,
+  .section-note code {
+    display: inline-block;
+  }
+}
+
+@media (max-width: 360px) {
+  :not(pre) > code {
     white-space: normal;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
   }
 
-  .artifacts-note code.chip-wrap,
-  .section-note code.chip-wrap {
+  .section-note code,
+  .engine p code,
+  .limits li code {
     display: inline-block;
   }
 }
@@ -1048,10 +1053,6 @@ td code {
   .request-url {
     white-space: normal;
     overflow-wrap: break-word;
-  }
-
-  code.chip-wrap {
-    white-space: normal;
   }
 
   .hero-map {
