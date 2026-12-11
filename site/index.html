@@ -16,7 +16,7 @@
 <link rel="icon" href="/assets/favicon-64.png?v=6" sizes="64x64" type="image/png">
 <link rel="icon" href="/assets/favicon-32.png?v=6" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=6">
-<link rel="stylesheet" href="/styles.css?v=8">
+<link rel="stylesheet" href="/styles.css?v=9">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -78,10 +78,10 @@
     <div class="wrap measure-grid">
       <div class="measure-intro">
         <h2 id="measure-title">Measured on this deployment</h2>
-        <p class="section-note">Numbers below come from the running stack and the
-          repository files, not from estimates. Date of measurement: 15 November 2026.
-          Per-island artifacts and RSS are in the <a href="#artifacts">artifact table</a>.</p>
       </div>
+      <p class="section-note">Numbers below come from the running stack and the
+        repository files, not from estimates. Date of measurement: 15 November 2026.
+        Per-island artifacts and RSS are in the <a href="#artifacts">artifact table</a>.</p>
       <div class="table-scroll">
         <table>
           <caption class="sr-only">Measured values for the Nusapeta stack</caption>
@@ -89,10 +89,10 @@
             <tr><th scope="col">What</th><th scope="col">Value</th><th scope="col">Where it comes from</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Graph size</th><td>54,891,393 nodes, 112,340,071 edges</td><td><code>/healthz</code> on the demo</td></tr>
-            <tr><th scope="row">Idle memory, whole stack</th><td>47 MiB across four processes</td><td><code>nusapeta/stack</code> README</td></tr>
-            <tr><th scope="row">Images</th><td>36.8 MB router, 147.5 MB geocoder</td><td><code>docker images</code></td></tr>
-            <tr><th scope="row">End-to-end checks</th><td>9 of 9 passing</td><td><code>scripts/e2e.sh</code></td></tr>
+            <tr><th scope="row">Graph size</th><td data-label="Value">54,891,393 nodes, 112,340,071 edges</td><td data-label="Where it comes from"><code>/healthz</code> on the demo</td></tr>
+            <tr><th scope="row">Idle memory, whole stack</th><td data-label="Value">47 MiB across four processes</td><td data-label="Where it comes from"><code>nusapeta/stack</code> README</td></tr>
+            <tr><th scope="row">Images</th><td data-label="Value">36.8 MB router, 147.5 MB geocoder</td><td data-label="Where it comes from"><code>docker images</code></td></tr>
+            <tr><th scope="row">End-to-end checks</th><td data-label="Value">9 of 9 passing</td><td data-label="Where it comes from"><code>scripts/e2e.sh</code></td></tr>
           </tbody>
         </table>
       </div>
@@ -102,7 +102,7 @@
   <section class="measure artifacts" id="artifacts" aria-labelledby="artifacts-title">
     <div class="wrap artifacts-grid">
       <h2 id="artifacts-title">Artifacts</h2>
-      <p class="section-note artifacts-note">The national graph is built by <code>make graph REGION=indonesia</code>, the island graphs by <code>make islands</code>, in <code>nusapeta/route</code>. The national row was remeasured 19 November 2026 after the island rebuild at commit <code>0ccb2fc</code>; the island rows are the 18 November 2026 build at commit <code>843c493</code>. Both read with <code>stat -c %s</code> and <code>bin/nusa-graphinfo</code> on Linux 7.2.15-1-omarchy x86_64. Sizes are exact file bytes. Reproduce with <code>scripts/measure-artifacts.sh ../routeid</code> from this checkout.</p>
+      <p class="section-note artifacts-note">The national graph is built by <code>make graph REGION=indonesia</code>, the island graphs by <code class="chip-wrap">make islands</code>, in <code>nusapeta/route</code>. The national row was remeasured 19 November 2026 after the island rebuild at commit <code>0ccb2fc</code>; the island rows are the 18 November 2026 build at commit <code>843c493</code>. Both read with <code>stat -c %s</code> and <code>bin/nusa-graphinfo</code> on Linux 7.2.15-1-omarchy x86_64. Sizes are exact file bytes. Reproduce with <code class="chip-wrap">scripts/measure-artifacts.sh ../routeid</code> from this checkout.</p>
       <div class="table-scroll">
         <table>
           <caption class="sr-only">Graph artifacts produced by make graph and make islands</caption>
@@ -110,20 +110,22 @@
             <tr><th scope="col">Island</th><th scope="col">Graph bytes</th><th scope="col">Nodes</th><th scope="col">Edges</th><th scope="col">Format</th><th scope="col">Built (UTC)</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Indonesia</th><td>1,621,222,585</td><td>54,891,393</td><td>112,340,071</td><td>v5</td><td>2026-11-19</td></tr>
-            <tr><th scope="row">Java</th><td>693,316,412</td><td>23,458,512</td><td>48,319,115</td><td>v5</td><td>2026-11-12</td></tr>
-            <tr><th scope="row">Sumatra</th><td>353,320,893</td><td>11,954,298</td><td>24,489,374</td><td>v5</td><td>2026-11-12</td></tr>
-            <tr><th scope="row">Nusa Tenggara</th><td>148,783,491</td><td>5,057,066</td><td>10,231,622</td><td>v5</td><td>2026-11-12</td></tr>
-            <tr><th scope="row">Maluku</th><td>24,639,438</td><td colspan="3">Stale v4, rejected by the current extractor; not rebuilt here</td><td>2026-11-10</td></tr>
-            <tr><th scope="row">Kalimantan</th><td colspan="5">No graph in this checkout</td></tr>
-            <tr><th scope="row">Sulawesi</th><td colspan="5">No graph in this checkout</td></tr>
-            <tr><th scope="row">Papua</th><td colspan="5">No graph in this checkout</td></tr>
+            <tr><th scope="row">Indonesia</th><td data-label="Graph bytes">1,621,222,585</td><td data-label="Nodes">54,891,393</td><td data-label="Edges">112,340,071</td><td data-label="Format">v5</td><td data-label="Built (UTC)">2026-11-19</td></tr>
+            <tr><th scope="row">Java</th><td data-label="Graph bytes">693,316,412</td><td data-label="Nodes">23,458,512</td><td data-label="Edges">48,319,115</td><td data-label="Format">v5</td><td data-label="Built (UTC)">2026-11-12</td></tr>
+            <tr><th scope="row">Sumatra</th><td data-label="Graph bytes">353,320,893</td><td data-label="Nodes">11,954,298</td><td data-label="Edges">24,489,374</td><td data-label="Format">v5</td><td data-label="Built (UTC)">2026-11-12</td></tr>
+            <tr><th scope="row">Nusa Tenggara</th><td data-label="Graph bytes">148,783,491</td><td data-label="Nodes">5,057,066</td><td data-label="Edges">10,231,622</td><td data-label="Format">v5</td><td data-label="Built (UTC)">2026-11-12</td></tr>
+            <tr><th scope="row">Maluku</th><td data-label="Graph bytes">24,639,438</td><td data-label="Status" colspan="3">Stale v4, rejected by the current extractor; not rebuilt here</td><td data-label="Built (UTC)">2026-11-10</td></tr>
+            <tr><th scope="row">Kalimantan</th><td data-label="Status" colspan="5">No graph in this checkout</td></tr>
+            <tr><th scope="row">Sulawesi</th><td data-label="Status" colspan="5">No graph in this checkout</td></tr>
+            <tr><th scope="row">Papua</th><td data-label="Status" colspan="5">No graph in this checkout</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="section-note">Idle RSS on the national <code>indonesia.graph</code> (1,621,222,585 B): <code>VmRSS 15,088 kB</code>, <code>RssAnon 6,720 kB</code>. After 200 sequential route requests: <code>VmRSS 26,500 kB</code>, <code>RssAnon 9,428 kB</code>. The same binary on <code>java.graph</code> reads 15,048 kB idle and 26,472 kB after the same load. <code>bin/nusa-serve -conc 1 -rate 0 -timeout 10s</code>, 30 seconds of idle settle before the first sample; values are read from <code>/proc/&lt;pid&gt;/status</code>, not estimated.</p>
-      <p class="section-note">Image budget for 1.0 is 32 MB target and 40 MB hard cap. The router image measured 36.8 MB on 15 November 2026: under the cap, above the target.</p>
-      <p class="section-note">Graph and index data: ODbL 1.0, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Where a build renumbers features, <code>osm_type</code> plus <code>osm_id</code> is the identity to use; <code>place_id</code> is not treated as a stable external key here.</p>
+      <div class="artifacts-closing">
+        <p class="section-note">Idle RSS on the national <code>indonesia.graph</code> (1,621,222,585 B): <code>VmRSS 15,088 kB</code>, <code>RssAnon 6,720 kB</code>. After 200 sequential route requests: <code>VmRSS 26,500 kB</code>, <code>RssAnon 9,428 kB</code>. The same binary on <code>java.graph</code> reads 15,048 kB idle and 26,472 kB after the same load. <code class="chip-wrap">bin/nusa-serve -conc 1 -rate 0 -timeout 10s</code>, 30 seconds of idle settle before the first sample; values are read from <code>/proc/&lt;pid&gt;/status</code>, not estimated.</p>
+        <p class="section-note">Image budget for 1.0 is 32 MB target and 40 MB hard cap. The router image measured 36.8 MB on 15 November 2026: under the cap, above the target.</p>
+        <p class="section-note">Graph and index data: ODbL 1.0, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Where a build renumbers features, <code>osm_type</code> plus <code>osm_id</code> is the identity to use; <code>place_id</code> is not treated as a stable external key here.</p>
+      </div>
     </div>
   </section>
 
@@ -148,8 +150,12 @@
         </article>
         <article class="engine engine-place">
           <h3>Place</h3>
+          <dl class="engine-stats engine-stats--place">
+            <div><dt>Idle memory</dt><dd>6.3 MiB</dd></div>
+            <div><dt>Build time</dt><dd>235 s</dd></div>
+          </dl>
           <p>
-            One <code>.idx</code> file holds the whole geocoder index at format v1,
+            One <code>.idx</code> file holds the whole geocoder index at format v2,
             built from the national PBF in 228 s. The binary is
             <code>nusa-place</code>, written in Rust.
           </p>
@@ -265,10 +271,13 @@ scripts/e2e.sh</code></pre>
           <li><a href="https://github.com/nusapeta/stack/blob/main/SECURITY.md">Security policy</a></li>
         </ul>
       </div>
-      <p class="footer-note">
-        Research preview. Nothing here is a commercial service, and the demo can
-        stop without notice.
-      </p>
+      <div class="footer-note-wrap">
+        <h3 class="footer-subtitle">Status</h3>
+        <p class="footer-note">
+          Research preview. Nothing here is a commercial service, and the demo can
+          stop without notice.
+        </p>
+      </div>
     </div>
   </div>
 </footer>

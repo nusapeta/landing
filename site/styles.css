@@ -111,6 +111,29 @@ pre {
   border-radius: 0;
   padding: 2px 5px;
   font-size: 0.86em;
+  /* A bordered chip that wraps between lines loses its top/bottom border on
+     the continuation line and reads as data corruption, so the box itself
+     never breaks: a chip that would exceed its line wraps inside instead. */
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+code.chip-wrap {
+  overflow-wrap: anywhere;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  code.chip-wrap {
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .artifacts-note code.chip-wrap,
+  .section-note code.chip-wrap {
+    display: inline-block;
+  }
 }
 
 .wrap {
@@ -234,14 +257,14 @@ pre {
 }
 
 .hero-copy h1 {
-  max-width: 20ch;
+  max-width: 24ch;
 }
 
 .lede {
   margin-top: 20px;
   color: #33302a;
   font-size: 0.98rem;
-  max-width: 52ch;
+  max-width: 58ch;
 }
 
 .actions {
@@ -406,8 +429,8 @@ pre {
 
 .measure-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.7fr);
-  gap: 56px;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.78fr);
+  gap: 0 56px;
   align-items: start;
 }
 
@@ -415,8 +438,22 @@ pre {
   max-width: 16ch;
 }
 
+.measure-intro {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.measure-grid .section-note {
+  grid-column: 2;
+  grid-row: 1;
+  margin-top: 12px;
+  max-width: 62ch;
+}
+
 .measure .table-scroll {
-  margin-top: 0;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin-top: 24px;
 }
 
 .artifacts-grid {
@@ -447,6 +484,21 @@ pre {
   margin-top: 24px;
 }
 
+.artifacts-closing {
+  grid-column: 1 / -1;
+  margin-top: 24px;
+  max-width: none;
+}
+
+.artifacts-closing .section-note {
+  margin-top: 0;
+  max-width: none;
+}
+
+.artifacts-closing .section-note + .section-note {
+  margin-top: 12px;
+}
+
 /* The heading is short and the note is long, so below the two-column
    breakpoint the note simply stacks under the heading. */
 @media (max-width: 900px) {
@@ -471,6 +523,15 @@ pre {
   }
 
   .artifacts-grid .table-scroll {
+    grid-row: 3;
+  }
+
+  .measure-grid .section-note {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .measure .table-scroll {
     grid-row: 3;
   }
 }
@@ -527,6 +588,10 @@ tbody td {
   font-variant-numeric: tabular-nums;
 }
 
+tbody td:last-child {
+  white-space: nowrap;
+}
+
 tbody tr {
   transition: background-color 120ms ease;
 }
@@ -556,7 +621,7 @@ td code {
 
 .engine-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 40px;
   margin-top: 28px;
 }
@@ -595,6 +660,16 @@ td code {
   border-radius: 0;
   background: var(--paper);
   box-shadow: 8px 8px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+
+.engine .engine-link {
+  margin-top: auto;
+}
+
+.engine-stats--place {
+  grid-template-columns: 1fr 1fr;
 }
 
 .engine-route {
@@ -644,7 +719,7 @@ td code {
 .request-list li {
   display: grid;
   grid-template-columns: 96px minmax(0, 1fr) auto;
-  gap: 24px;
+  gap: 16px;
   align-items: start;
   padding: 18px 16px;
   border: 3px solid #6f6a5c;
@@ -667,12 +742,14 @@ td code {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
 }
 
 .request-url {
   overflow-wrap: anywhere;
   color: var(--cream);
   font-size: 0.82rem;
+  white-space: nowrap;
 }
 
 .request-result {
@@ -701,13 +778,15 @@ td code {
 
 .quickstart-inner {
   display: grid;
-  gap: 28px;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 28px 56px;
+  align-items: start;
 }
 
 .quickstart-intro {
   display: grid;
   gap: 12px;
-  max-width: 68ch;
+  max-width: none;
 }
 
 .quickstart p {
@@ -722,6 +801,8 @@ td code {
   border-radius: 0;
   padding: 20px;
   box-shadow: 8px 8px 0 var(--red);
+  width: fit-content;
+  max-width: 100%;
 }
 
 .code-block pre {
@@ -792,7 +873,8 @@ td code {
 
 .limit-flag {
   display: inline-block;
-  margin-bottom: 8px;
+  vertical-align: middle;
+  margin-right: 10px;
   padding: 4px 9px;
   border: 3px solid var(--ink);
   border-radius: 0;
@@ -805,9 +887,14 @@ td code {
   text-transform: uppercase;
 }
 
+.limit-list li:first-child strong {
+  display: inline;
+}
+
 .limit-list li {
   counter-increment: limits;
   position: relative;
+  display: flow-root;
   padding: 18px 0 18px 52px;
   border-top: 2px dashed #8b8474;
 }
@@ -894,11 +981,20 @@ td code {
   max-width: 36ch;
 }
 
+.footer-note-wrap .footer-subtitle {
+  margin-bottom: 10px;
+}
+
 @media (max-width: 900px) {
   .hero-grid,
   .measure-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
+  }
+
+  .quickstart-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
   }
 
   .hero-map {
@@ -947,6 +1043,15 @@ td code {
 @media (max-width: 560px) {
   .wrap {
     padding: 0 16px;
+  }
+
+  .request-url {
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  code.chip-wrap {
+    white-space: normal;
   }
 
   .hero-map {
@@ -1025,6 +1130,43 @@ td code {
     margin-top: 6px;
     color: #33302a;
     font-size: 0.9375rem;
+  }
+
+  /* The stacked table drops its column headers, so every cell carries its
+     own label; without it a phone shows bare numbers with no way to tell
+     graph bytes from nodes. */
+  tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #3a362e;
+    margin-bottom: 1px;
+  }
+
+  .request-url {
+    overflow-wrap: anywhere;
+  }
+
+  .hero-map,
+  .engine,
+  .code-block {
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .engine-route {
+    box-shadow: 5px 5px 0 var(--red);
+  }
+
+  .code-block {
+    box-shadow: 5px 5px 0 var(--red);
+  }
+
+  .hero-map-head {
+    flex-direction: column;
+    gap: 2px;
   }
 }
 
