@@ -1,6 +1,6 @@
 services:
   landing:
-    image: ghcr.io/nusapeta/landing:0.3.1
+    image: ghcr.io/nusapeta/landing:0.3.2
     build:
       context: ..
       dockerfile: Dockerfile
