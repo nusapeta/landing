@@ -16,16 +16,20 @@
 <link rel="icon" href="/assets/favicon-64.png?v=6" sizes="64x64" type="image/png">
 <link rel="icon" href="/assets/favicon-32.png?v=6" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=6">
-<link rel="stylesheet" href="/styles.css?v=9">
+<link rel="stylesheet" href="/styles.css?v=10">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
 
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href="/" aria-label="Nusapeta home">
-      <img src="/assets/logo-mark.png?v=6" alt="" width="512" height="375" fetchpriority="high">
-      <span class="brand-name">Nusapeta</span>
+      <img class="brand-mark" src="/assets/logo-mark.png?v=6" alt="" width="512" height="375" fetchpriority="high">
+      <span class="brand-type">
+        <span class="brand-name">Nusapeta</span>
+        <span class="brand-sub">peta rute &middot; OSM &middot; self-host</span>
+      </span>
     </a>
     <nav aria-label="Primary">
       <ul class="nav-list">
@@ -38,21 +42,28 @@
 </header>
 
 <main id="main">
+
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1 id="hero-title">Routing and geocoding for Indonesia, on your own machine.</h1>
+        <p class="kicker">
+          <span class="kicker-issue">No. 0.3.2</span>
+          <span class="kicker-rest">Fotokopi lapangan &middot; Jakarta &middot; ODbL 1.0</span>
+        </p>
+        <h1 id="hero-title">Routing <em>and</em> geocoding for <span class="mark">Indonesia</span>, on your own machine.</h1>
         <p class="lede">
           A memory-mapped router and a single-file geocoder, both built from
           OpenStreetMap data for the archipelago. Two engines, one compose file,
           no database, no external service.
         </p>
         <p class="actions">
-          <a class="button" href="https://demo.nusapeta.web.id/">Open the live demo</a>
-          <a class="button button-quiet" href="#quickstart">See what it takes to run</a>
+          <a class="btn btn-fill" href="https://demo.nusapeta.web.id/">Open the live demo</a>
+          <a class="btn btn-ghost" href="#quickstart">See what it takes to run</a>
         </p>
       </div>
       <figure class="hero-map">
+        <span class="tape tape-a" aria-hidden="true"></span>
+        <span class="tape tape-b" aria-hidden="true"></span>
         <div class="hero-map-head">
           <span>Jakarta, car profile</span>
           <span>4 routes from Monas</span>
@@ -75,34 +86,46 @@
   </section>
 
   <section class="measure" aria-labelledby="measure-title">
-    <div class="wrap measure-grid">
-      <div class="measure-intro">
+    <div class="wrap">
+      <div class="section-head">
         <h2 id="measure-title">Measured on this deployment</h2>
+        <p class="section-note">Numbers below come from the running stack and the
+          repository files, not from estimates. Date of measurement: 15 November 2026.
+          Per-island artifacts and RSS are in the <a href="#artifacts">artifact table</a>.</p>
       </div>
-      <p class="section-note">Numbers below come from the running stack and the
-        repository files, not from estimates. Date of measurement: 15 November 2026.
-        Per-island artifacts and RSS are in the <a href="#artifacts">artifact table</a>.</p>
-      <div class="table-scroll">
-        <table>
-          <caption class="sr-only">Measured values for the Nusapeta stack</caption>
-          <thead>
-            <tr><th scope="col">What</th><th scope="col">Value</th><th scope="col">Where it comes from</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Graph size</th><td data-label="Value">54,891,393 nodes, 112,340,071 edges</td><td data-label="Where it comes from"><code>/healthz</code> on the demo</td></tr>
-            <tr><th scope="row">Idle memory, whole stack</th><td data-label="Value">47 MiB across four processes</td><td data-label="Where it comes from"><code>nusapeta/stack</code> README</td></tr>
-            <tr><th scope="row">Images</th><td data-label="Value">36.8 MB router, 147.5 MB geocoder</td><td data-label="Where it comes from"><code>docker images</code></td></tr>
-            <tr><th scope="row">End-to-end checks</th><td data-label="Value">9 of 9 passing</td><td data-label="Where it comes from"><code>scripts/e2e.sh</code></td></tr>
-          </tbody>
-        </table>
+
+      <div class="field-notes">
+        <article class="note">
+          <h3>Graph size</h3>
+          <p class="note-value">54,891,393 <small>nodes</small><br>112,340,071 <small>edges</small></p>
+          <p class="note-src">from <code>/healthz</code> on the demo</p>
+        </article>
+        <article class="note">
+          <h3>Idle memory, whole stack</h3>
+          <p class="note-value">47 <small>MiB</small></p>
+          <p class="note-src">across four processes, <code>nusapeta/stack</code> README</p>
+        </article>
+        <article class="note">
+          <h3>Images</h3>
+          <p class="note-value">36.8 <small>MB router</small><br>147.5 <small>MB geocoder</small></p>
+          <p class="note-src">from <code>docker images</code></p>
+        </article>
+        <article class="note">
+          <h3>End-to-end checks</h3>
+          <p class="note-value">9 of 9 <small>passing</small></p>
+          <p class="note-src">from <code>scripts/e2e.sh</code></p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="measure artifacts" id="artifacts" aria-labelledby="artifacts-title">
-    <div class="wrap artifacts-grid">
-      <h2 id="artifacts-title">Artifacts</h2>
-      <p class="section-note artifacts-note">The national graph is built by <code>make graph REGION=indonesia</code>, the island graphs by <code>make islands</code>, in <code>nusapeta/route</code>. The national row was remeasured 19 November 2026 after the island rebuild at commit <code>0ccb2fc</code>; the island rows are the 18 November 2026 build at commit <code>843c493</code>. Both read with <code>stat -c %s</code> and <code>bin/nusa-graphinfo</code> on Linux 7.2.15-1-omarchy x86_64. Sizes are exact file bytes. Reproduce with <code>scripts/measure-artifacts.sh ../routeid</code> from this checkout.</p>
+  <section class="artifacts" id="artifacts" aria-labelledby="artifacts-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="artifacts-title">Artifacts</h2>
+        <p class="section-note">The national graph is built by <code>make graph REGION=indonesia</code>, the island graphs by <code>make islands</code>, in <code>nusapeta/route</code>. The national row was remeasured 19 November 2026 after the island rebuild at commit <code>0ccb2fc</code>; the island rows are the 18 November 2026 build at commit <code>843c493</code>. Both read with <code>stat -c %s</code> and <code>bin/nusa-graphinfo</code> on Linux 7.2.15-1-omarchy x86_64. Sizes are exact file bytes. Reproduce with <code>scripts/measure-artifacts.sh ../routeid</code> from this checkout.</p>
+      </div>
+
       <div class="table-scroll">
         <table>
           <caption class="sr-only">Graph artifacts produced by make graph and make islands</caption>
@@ -114,13 +137,14 @@
             <tr><th scope="row">Java</th><td data-label="Graph bytes">693,316,412</td><td data-label="Nodes">23,458,512</td><td data-label="Edges">48,319,115</td><td data-label="Format">v5</td><td data-label="Built (UTC)">2026-11-12</td></tr>
             <tr><th scope="row">Sumatra</th><td data-label="Graph bytes">353,320,893</td><td data-label="Nodes">11,954,298</td><td data-label="Edges">24,489,374</td><td data-label="Format">v5</td><td data-label="Built (UTC)">2026-11-12</td></tr>
             <tr><th scope="row">Nusa Tenggara</th><td data-label="Graph bytes">148,783,491</td><td data-label="Nodes">5,057,066</td><td data-label="Edges">10,231,622</td><td data-label="Format">v5</td><td data-label="Built (UTC)">2026-11-12</td></tr>
-            <tr><th scope="row">Maluku</th><td data-label="Graph bytes">24,639,438</td><td data-label="Status" colspan="3">Stale v4, rejected by the current extractor; not rebuilt here</td><td data-label="Built (UTC)">2026-11-10</td></tr>
-            <tr><th scope="row">Kalimantan</th><td data-label="Status" colspan="5">No graph in this checkout</td></tr>
-            <tr><th scope="row">Sulawesi</th><td data-label="Status" colspan="5">No graph in this checkout</td></tr>
-            <tr><th scope="row">Papua</th><td data-label="Status" colspan="5">No graph in this checkout</td></tr>
+            <tr class="row-stale"><th scope="row">Maluku</th><td data-label="Graph bytes">24,639,438</td><td data-label="Status" colspan="3">Stale v4, rejected by the current extractor; not rebuilt here</td><td data-label="Built (UTC)">2026-11-10</td></tr>
+            <tr class="row-empty"><th scope="row">Kalimantan</th><td data-label="Status" colspan="5">No graph in this checkout</td></tr>
+            <tr class="row-empty"><th scope="row">Sulawesi</th><td data-label="Status" colspan="5">No graph in this checkout</td></tr>
+            <tr class="row-empty"><th scope="row">Papua</th><td data-label="Status" colspan="5">No graph in this checkout</td></tr>
           </tbody>
         </table>
       </div>
+
       <div class="artifacts-closing">
         <p class="section-note">Idle RSS on the national <code>indonesia.graph</code> (1,621,222,585 B): <code>VmRSS 15,088 kB</code>, <code>RssAnon 6,720 kB</code>. After 200 sequential route requests: <code>VmRSS 26,500 kB</code>, <code>RssAnon 9,428 kB</code>. The same binary on <code>java.graph</code> reads 15,048 kB idle and 26,472 kB after the same load. <code>bin/nusa-serve -conc 1 -rate 0 -timeout 10s</code>, 30 seconds of idle settle before the first sample; values are read from <code>/proc/&lt;pid&gt;/status</code>, not estimated.</p>
         <p class="section-note">Image budget for 1.0 is 32 MB target and 40 MB hard cap. The router image measured 36.8 MB on 15 November 2026: under the cap, above the target.</p>
@@ -131,34 +155,35 @@
 
   <section class="engines" aria-labelledby="engines-title">
     <div class="wrap">
-      <h2 id="engines-title">Two engines, one compose file</h2>
+      <div class="section-head">
+        <h2 id="engines-title">Two engines, one compose file</h2>
+        <p class="section-note">Both binaries are static, both read a file, neither needs a
+          database. The card on the left answers routes; the card on the right answers places.</p>
+      </div>
+
       <div class="engine-grid">
         <article class="engine engine-route">
+          <span class="tape tape-c" aria-hidden="true"></span>
           <h3>Route</h3>
           <dl class="engine-stats">
             <div><dt>Sample distance</dt><dd>10,724 m</dd></div>
             <div><dt>Duration</dt><dd>680.9 s</dd></div>
             <div><dt>Profile</dt><dd>car</dd></div>
           </dl>
-          <p>
-            The national graph is read with <code>mmap</code>, so two profiles share
-            the same pages and each router process idles near 17 MB. The on-disk
-            format is <code>.graph</code> v5; the binary is <code>nusa-serve</code>,
-            written in Go.
-          </p>
+          <p>The national graph is read with <code>mmap</code>, so two profiles share the
+            same pages and each router process idles near 17 MB. The on-disk format is
+            <code>.graph</code> v5; the binary is <code>nusa-serve</code>, written in Go.</p>
           <p class="engine-link"><a href="https://github.com/nusapeta/route">nusapeta/route</a></p>
         </article>
+
         <article class="engine engine-place">
           <h3>Place</h3>
           <dl class="engine-stats engine-stats--place">
             <div><dt>Idle memory</dt><dd>6.3 MiB</dd></div>
             <div><dt>Build time</dt><dd>235 s</dd></div>
           </dl>
-          <p>
-            One <code>.idx</code> file holds the whole geocoder index at format v2,
-            built from the national PBF in 228 s. The binary is
-            <code>nusa-place</code>, written in Rust.
-          </p>
+          <p>One <code>.idx</code> file holds the whole geocoder index at format v2,
+            built from the national PBF in 228 s. The binary is <code>nusa-place</code>, written in Rust.</p>
           <p class="engine-link"><a href="https://github.com/nusapeta/place">nusapeta/place</a></p>
         </article>
       </div>
@@ -167,35 +192,40 @@
 
   <section class="try" aria-labelledby="try-title">
     <div class="wrap">
-      <h2 id="try-title">Try it without an account</h2>
-      <p class="section-note">The demo runs the same compose file published here,
-        behind a rate limit of 15 requests per minute per IP.</p>
-      <ul class="request-list">
+      <div class="section-head">
+        <h2 id="try-title">Try it without an account</h2>
+        <p class="section-note">The demo runs the same compose file published here,
+          behind a rate limit of 15 requests per minute per IP.</p>
+      </div>
+      <ol class="request-list">
         <li>
-          <span class="request-label">Search</span>
+          <span class="request-index" aria-hidden="true">01</span>
           <div class="request-body">
+            <span class="request-label">Search</span>
             <code class="request-url">/place/search?q=monumen%20nasional</code>
             <span class="request-result">Returns Monumen Nasional, Gambir, Jakarta Pusat.</span>
           </div>
-          <a href="https://demo.nusapeta.web.id/place/search?q=monumen%20nasional">Open request</a>
+          <a class="request-go" href="https://demo.nusapeta.web.id/place/search?q=monumen%20nasional">Open request</a>
         </li>
         <li>
-          <span class="request-label">Reverse</span>
+          <span class="request-index" aria-hidden="true">02</span>
           <div class="request-body">
+            <span class="request-label">Reverse</span>
             <code class="request-url">/place/reverse?lat=-6.1754&amp;lon=106.8272</code>
             <span class="request-result">Returns Jakarta, Gambir, Jakarta Pusat.</span>
           </div>
-          <a href="https://demo.nusapeta.web.id/place/reverse?lat=-6.1754&amp;lon=106.8272">Open request</a>
+          <a class="request-go" href="https://demo.nusapeta.web.id/place/reverse?lat=-6.1754&amp;lon=106.8272">Open request</a>
         </li>
         <li>
-          <span class="request-label">Route</span>
+          <span class="request-index" aria-hidden="true">03</span>
           <div class="request-body">
+            <span class="request-label">Route</span>
             <code class="request-url">/route?from=-6.1754,106.8272&amp;to=-6.2444,106.8006</code>
             <span class="request-result">Returns 10,724 m and 680.9 s for the car profile.</span>
           </div>
-          <a href="https://demo.nusapeta.web.id/route?from=-6.1754,106.8272&amp;to=-6.2444,106.8006">Open request</a>
+          <a class="request-go" href="https://demo.nusapeta.web.id/route?from=-6.1754,106.8272&amp;to=-6.2444,106.8006">Open request</a>
         </li>
-      </ul>
+      </ol>
     </div>
   </section>
 
@@ -210,6 +240,7 @@
         </p>
       </div>
       <div class="code-block">
+        <span class="tape tape-c" aria-hidden="true"></span>
         <pre id="quickstart-code"><code>cp .env.example .env
 scripts/bootstrap.sh
 docker compose up -d --wait
@@ -222,7 +253,11 @@ scripts/e2e.sh</code></pre>
 
   <section class="limits" aria-labelledby="limits-title">
     <div class="wrap">
-      <h2 id="limits-title">What this does not claim</h2>
+      <div class="section-head">
+        <h2 id="limits-title">What this does not claim</h2>
+        <p class="section-note">Printed, not corrected. If a number here looks bad,
+          it is because the number is bad.</p>
+      </div>
       <ol class="limit-list">
         <li class="limit-open">
           <span class="limit-flag">Open gate</span>
@@ -248,11 +283,16 @@ scripts/e2e.sh</code></pre>
       </ol>
     </div>
   </section>
+
 </main>
 
 <footer class="site-footer" id="repos">
   <div class="wrap">
-    <h2 class="footer-title">Repositories and paperwork</h2>
+    <div class="footer-head">
+      <h2 class="footer-title">Repositories and paperwork</h2>
+      <p class="footer-colophon">Set in Courier New. One stylesheet, one script,
+        no build step. Printed on a single machine.</p>
+    </div>
     <div class="footer-grid">
       <div>
         <h3 class="footer-subtitle">Repositories</h3>
@@ -271,7 +311,7 @@ scripts/e2e.sh</code></pre>
           <li><a href="https://github.com/nusapeta/stack/blob/main/SECURITY.md">Security policy</a></li>
         </ul>
       </div>
-      <div class="footer-note-wrap">
+      <div>
         <h3 class="footer-subtitle">Status</h3>
         <p class="footer-note">
           Research preview. Nothing here is a commercial service, and the demo can
