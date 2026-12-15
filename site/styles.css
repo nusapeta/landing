@@ -184,9 +184,9 @@ a:hover {
   top: 0;
   z-index: 100;
   background: var(--paper);
-  border-bottom: 2px solid var(--ink);
-  /* Torn paper bottom edge under the straight rule. */
-  clip-path: var(--tear);
+  /* Previously a 2px rule clipped by the tear polygon, which read as a row
+     of black teeth. A hairline shadow separates the sticky bar without one. */
+  box-shadow: 0 1px 0 rgba(46, 46, 46, 0.16);
 }
 
 .header-row {
@@ -952,6 +952,12 @@ tbody tr:first-child td {
 }
 
 /* ------------------------------------------------------------ quickstart --- */
+
+.quickstart {
+  /* The band above ends in a torn edge; without top padding the heading
+     sits right against it. */
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+}
 
 .quickstart-inner {
   display: grid;
